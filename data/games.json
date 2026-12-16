@@ -178,7 +178,7 @@
     "created_at": "2026-11",
     "tagline": "Scacchi Magici 3D di Famiglia nella Palude Incantata di Zurigo — Three.js + IA Web Worker, ottimizzato per Raspberry Pi 400 (Sguisatazzo)!",
     "description": "Scacchi Wizard 3D della Famiglia Carlesso in pure Three.js ES Modules offline-first PWA. Include 3 fazioni scolpite in 3D (Famiglia Carlesso con Riccardo Re, Kate Regina, Pupurabbu Torre, Seby Cavallo, Ale Alfiere e Puffin Pedone, oltre a Palude e Classico), panorami 180° (Zurigo, Palude, Positano), matrice di combattimento 6×6 con animazioni d20, audio contestuale, IA su Web Worker e modalità Turbo per Raspberry Pi (LOD -10k.glb watertight, zero ombre dinamiche, idle sleep a 0% CPU).",
-    "screenshot": "assets/screenshots/carchess3d.png",
+    "screenshot": "assets/screenshots/carchess3d.jpg",
     "play_url": "https://palladius.github.io/carchess3d/",
     "repo_url": "https://github.com/palladius/carchess3d",
     "can_embed": true,
