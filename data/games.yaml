@@ -6,13 +6,13 @@
   category: kids
   score: 98
   created_at: '2026-12'
-  tagline: 1–4P 3D family couch split-screen adventure in Züri-West with Ale, Seby, Papino & Hawaiian Matt — Hardbrücke Viaduct, Tram #8 & the Swiss Cutie Bestiary!
-  description: Kid-friendly 3D family bubble-blaster adventure set in rain-slicked Züri-West • Hardbrücke! Team up as Ale, Seby, Papino & Hawaiian Matt (custom Puffin Forge 3D heroes) in 1–4P couch split-screen on desktop or iPad 2-gamepad co-op. Cheer up musical towers beneath the overhead Hardbrücke Viaduct and articulated Tram #8, watch trains glide across the 12-track Gleisfeld toward the Gleis 4 Extraction Express, and take on the Swiss Cutie Bestiary culminating in the festive Böögg Boss!
+  tagline: 1–4P 3D family couch & phone-smooth adventure in Züri-West with Ale, Seby, Papino & Hawaiian Matt — Hardbrücke Viaduct, white-azure Tram #8, Swiss chocolate drops & the colossal Böögg Boss!
+  description: Kid-friendly 3D family bubble-blaster adventure set in rain-slicked Züri-West • Hardbrücke! Team up as Ale, Seby, Papino & Hawaiian Matt (custom Puffin Forge 3D heroes) in 1–4P couch split-screen (up to 4 gamepads or 3 pads + keyboard), iPad 2-gamepad co-op, or phone-smooth touch FPS controls with guided Italian onboarding. Follow GPS chevrons to cheer up Saturn Towers beside the Züri-West Container Garten, beneath the overhead Hardbrücke Viaduct, transparent-glass white-azure Tram #8, and 20-track Northern Railway Sea, collect 10 artisan Swiss chocolate bark drops, and face the Swiss Cutie Bestiary culminating in the colossal 8.25 m Böögg Boss!
   screenshot: assets/screenshots/splashline.png
   play_url: https://palladius.github.io/splashline-play/
   can_embed: true
   featured: true
-  badge: 🫧 1–4P Split-Screen • 3D WebGL
+  badge: 🫧 1–4P Split-Screen • Phone-Smooth 3D
   target: Ale, Seby, Papino, Hawaiian Matt & Family
   tech:
   - Three.js
@@ -31,6 +31,8 @@
   - splitscreen
   - coop
   - gamepad
+  - mobile
+  - chocolate
   - threejs
   - zurich
   - swiss
