@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Smurfs, Puffins & Dragons v2.2.0 (Edizione Ale & Sebi)</title>
+  <title>Smurfs, Puffins &amp; Dragons v2.2.1 (Edizione Ale &amp; Sebi)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -61,41 +61,53 @@
       }
     }
 
-    /* Top Tactical Ribbon */
-    #top-hud {
+    /* Top Tactical Header Stack (prevents #top-hud / #sub-hud overlap on mobile portrait) */
+    #hud-header {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      top: max(8px, env(safe-area-inset-top));
+      left: 8px;
+      right: 8px;
       z-index: 20;
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    /* Top Tactical Ribbon */
+    #top-hud {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 8px 12px;
+      padding: 7px 10px;
       background: var(--bg-hud);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-glass);
       border-radius: 16px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      pointer-events: auto;
     }
 
     .hud-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 5px;
     }
 
     .stat-pill {
       display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
+      gap: 4px;
+      padding: 4px 8px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.06);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -127,9 +139,14 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 9px;
+      padding: 6px 10px;
+      min-height: 36px;
       border-radius: 10px;
       cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
@@ -141,29 +158,47 @@
       transform: scale(0.94);
     }
 
-        /* Truxton Weapon Selector HUD */
+    /* Truxton Weapon Selector Floating Bottom-Right Dock (Touch-Friendly 48px+ targets) */
+    #weapon-dock {
+      position: absolute;
+      right: 10px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 26;
+      display: none;
+      align-items: center;
+      pointer-events: auto;
+    }
+
     .weapon-selector {
       display: flex;
       align-items: center;
-      gap: 4px;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(8px);
-      padding: 3px 6px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.20);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
       pointer-events: auto;
     }
 
     .weapon-btn {
       appearance: none;
       border: none;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-secondary);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 8px;
+      min-height: 48px;
+      min-width: 74px;
+      padding: 8px 10px;
+      border-radius: 10px;
       cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.2s ease;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
@@ -186,14 +221,11 @@
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.65);
     }
 
-    /* Sub-ribbon for Age Tier & Quick Test Controls */
+    /* Sub-ribbon for Age Tier & Difficulty Controls */
     #sub-hud {
-      position: absolute;
-      top: 58px;
-      left: 10px;
-      right: 10px;
-      z-index: 20;
+      position: relative;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
@@ -212,16 +244,25 @@
       pointer-events: auto;
     }
 
+    .test-actions {
+      display: none;
+    }
+
     .diff-btn {
       appearance: none;
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 3px 8px;
+      min-height: 36px;
+      padding: 6px 10px;
       border-radius: 8px;
       cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.2s ease;
     }
 
@@ -242,11 +283,16 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 3px 7px;
+      min-height: 36px;
+      padding: 6px 9px;
       border-radius: 8px;
       cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .tier-btn.active {
@@ -254,14 +300,56 @@
       color: #090D16;
     }
 
-    /* A2UI Pedagogical Math Coach Banner (Positioned at bottom below player so it never hides incoming monsters!) */
+    /* Touch-friendly 44px+ hit targets on mobile/tablet & compact landscape */
+    @media (pointer: coarse), (max-width: 640px) {
+      .hud-btn, .tier-btn, .diff-btn {
+        min-height: 42px;
+        padding: 6px 9px;
+        font-size: 11.5px;
+      }
+      #top-hud {
+        padding: 6px 8px;
+      }
+      .stat-pill {
+        padding: 3px 6px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .weapon-btn {
+        min-width: 62px;
+        padding: 8px 6px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-height: 500px) {
+      #hud-header {
+        top: 4px;
+        gap: 4px;
+      }
+      #top-hud {
+        padding: 4px 8px;
+      }
+      .hud-btn, .tier-btn, .diff-btn {
+        min-height: 32px;
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+      .stat-pill.version {
+        display: none;
+      }
+    }
+
+    /* A2UI Pedagogical Math Coach Banner (Positioned cleanly above bottom docks) */
     #math-coach-toast {
       position: absolute;
-      bottom: 12px;
+      bottom: 74px;
       left: 50%;
       transform: translateX(-50%) translateY(18px) scale(0.92);
       z-index: 25;
-      width: calc(100% - 140px);
+      width: calc(100% - 24px);
       max-width: 420px;
       padding: 8px 12px;
       border-radius: 16px;
@@ -321,13 +409,13 @@
     /* Bottom-Left Big Party Base Number Widget */
     #party-counter-widget {
       position: absolute;
-      left: 14px;
-      bottom: 16px;
+      left: 10px;
+      bottom: max(12px, env(safe-area-inset-bottom));
       z-index: 24;
       display: none;
       align-items: center;
-      gap: 12px;
-      padding: 8px 16px;
+      gap: 10px;
+      padding: 6px 14px;
       background: rgba(15, 23, 42, 0.90);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -533,61 +621,66 @@
 </head>
 <body>
   <div id="app-shell">
-    <!-- Top HUD -->
-    <div id="top-hud">
-      <div class="hud-group">
-        <div class="stat-pill army" title="Your Puffin, Puffino & Knight Squadron">
-          <span>🐧🏹</span>
-          <span id="hud-army">1</span>
+    <div id="hud-header">
+      <!-- Top HUD -->
+      <div id="top-hud">
+        <div class="hud-group">
+          <div class="stat-pill army" title="Your Puffin, Puffino & Knight Squadron">
+            <span>🐧🏹</span>
+            <span id="hud-army">1</span>
+          </div>
+          <div class="stat-pill score" title="Score">
+            <span>⭐</span>
+            <span id="hud-score">0</span>
+          </div>
+          <div class="stat-pill wave" title="Current Wave">
+            <span>🌊</span>
+            <span id="hud-wave">1/10</span>
+          </div>
+          <div class="stat-pill strikes" id="pill-strikes" title="Errori di calcolo (Al 3° errore: Game Over!)" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.18);">
+            <span>❌</span>
+            <span id="hud-strikes" style="color: #FDA4AF; font-weight: 800; font-family: 'JetBrains Mono', monospace;">0/3</span>
+          </div>
+          <div class="stat-pill version" title="Versione del Gioco" style="font-size: 11px; padding: 3px 8px; color: #38BDF8; border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.14);">
+            v2.2.1
+          </div>
         </div>
-        <div class="stat-pill score" title="Score">
-          <span>⭐</span>
-          <span id="hud-score">0</span>
-        </div>
-        <div class="stat-pill wave" title="Current Wave">
-          <span>🌊</span>
-          <span id="hud-wave">1/10</span>
-        </div>
-        <div class="stat-pill strikes" id="pill-strikes" title="Errori di calcolo (Al 3° errore: Game Over!)" style="border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.18);">
-          <span>❌</span>
-          <span id="hud-strikes" style="color: #FDA4AF; font-weight: 800; font-family: 'JetBrains Mono', monospace;">0/3</span>
-        </div>
-        <div class="stat-pill version" title="Versione del Gioco" style="font-size: 11px; padding: 3px 8px; color: #38BDF8; border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.14);">
-          v2.2.0
+        <div class="hud-group">
+          <button id="btn-pause" class="hud-btn" style="background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.5); color: #38BDF8; font-weight: 800;" title="Metti in Pausa">⏸️ Pausa</button>
+          <button id="btn-bgm" class="hud-btn" style="background: rgba(234, 179, 8, 0.22); border-color: rgba(234, 179, 8, 0.45); color: #FDE047;" title="Colonna Sonora Rock Lyria 3 (Chitarra, Basso & Batteria)">🎸 Rock: ON</button>
+          <button id="btn-mute" class="hud-btn" title="Effetti Sonori & Voci">🔊 SFX</button>
+          <button id="btn-restart" class="hud-btn" title="Riavvia Gioco">↺</button>
         </div>
       </div>
-      <div class="hud-group">
-        <button id="btn-pause" class="hud-btn" style="background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.5); color: #38BDF8; font-weight: 800;" title="Metti in Pausa (Tasto P)">⏸️ Pausa</button>
-        <button id="btn-bgm" class="hud-btn" style="background: rgba(234, 179, 8, 0.22); border-color: rgba(234, 179, 8, 0.45); color: #FDE047;" title="Colonna Sonora Rock Lyria 3 (Chitarra, Basso & Batteria)">🎸 Rock: ON</button>
-        <button id="btn-mute" class="hud-btn" title="Effetti Sonori & Voci">🔊 SFX</button>
-        <button id="btn-restart" class="hud-btn" title="Riavvia Gioco">↺</button>
+
+      <!-- Secondary Ribbon: Age Tier & Difficulty -->
+      <div id="sub-hud">
+        <div class="tier-selector" role="group" aria-label="Math Difficulty Tier">
+          <button class="tier-btn active" data-tier="1" title="Nuovo Facile (9-10 anni)">🐣 9-10y</button>
+          <button class="tier-btn" data-tier="2" title="Sneaky &amp; Veloce (11-13 anni)">🔥 11-13y</button>
+          <button class="tier-btn" data-tier="3" title="Papa Mode (Impossibile per i bimbi!)">👑 Papa</button>
+        </div>
+        <div class="diff-selector" role="group" aria-label="Difficulty Mode">
+          <button class="diff-btn active" data-diff="NORMAL">🌱 Normal</button>
+          <button class="diff-btn" data-diff="HARD">🔥 DIFFICULT</button>
+        </div>
+        <div id="power-badge" style="background: rgba(250, 204, 21, 0.18); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 10px; padding: 4px 8px; font-size: 11px; font-weight: 800; color: #FDE047; font-family: 'JetBrains Mono', monospace; pointer-events: auto;" title="Truxton Power: Raccogli 3 [P] per L2 (3x), poi altri 5 [P] per L3 (5x)!">
+          ⚡ <span id="wep-lvl-badge">L1 (1x)</span> <span id="pow-progress" style="letter-spacing: 1px;">[□□□]</span>
+        </div>
+        <div class="test-actions" id="debug-test-actions">
+          <button id="btn-test-oops" class="hud-btn" style="font-size:11px; padding:3px 8px; background:rgba(244,63,94,0.22); border-color:rgba(244,63,94,0.45); color:#FDA4AF;">
+            🎺 Test Wrong-Math Sound
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Secondary Ribbon: Age Tier & Comedy SFX Test -->
-    <div id="sub-hud">
-      <div class="tier-selector" role="group" aria-label="Math Difficulty Tier">
-        <button class="tier-btn active" data-tier="1" title="Nuovo Facile (9-10 anni)">🐣 9-10y</button>
-        <button class="tier-btn" data-tier="2" title="Sneaky &amp; Veloce (11-13 anni)">🔥 11-13y</button>
-        <button class="tier-btn" data-tier="3" title="Papa Mode (Impossibile per i bimbi!)">👑 Papa Mode</button>
-      </div>
-      <div class="diff-selector" role="group" aria-label="Difficulty Mode">
-        <button class="diff-btn" data-diff="NORMAL">🌱 Normal</button>
-        <button class="diff-btn active" data-diff="HARD">🔥 DIFFICULT</button>
-      </div>
-      <!-- Truxton Weapons & Power Level Selector -->
+    <!-- Floating Bottom-Right Truxton Weapon Dock (Large Touch Targets) -->
+    <div id="weapon-dock">
       <div class="weapon-selector" role="group" aria-label="Truxton Weapons">
         <button class="weapon-btn active" data-wep="RED" title="Forte Verticale: laser perforante pesante">🔴 Vulcan</button>
         <button class="weapon-btn" data-wep="BLUE" title="Ventaglio Radiale: copre tutta la strada">🔵 Spread</button>
         <button class="weapon-btn" data-wep="GREEN" title="Truxton Thunder: fulmini verdi a ricerca automatica (danno bilanciato -50%)">🟢 Thunder</button>
-      </div>
-      <div id="power-badge" style="background: rgba(250, 204, 21, 0.18); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 10px; padding: 2px 7px; font-size: 11px; font-weight: 800; color: #FDE047; font-family: 'JetBrains Mono', monospace; pointer-events: auto;" title="Truxton Power: Raccogli 3 [P] per L2 (3x), poi altri 5 [P] per L3 (5x)!">
-        ⚡ <span id="wep-lvl-badge">L1 (1x)</span> <span id="pow-progress" style="letter-spacing: 1px;">[□□□]</span>
-      </div>
-      <div class="test-actions">
-        <button id="btn-test-oops" class="hud-btn" style="font-size:11px; padding:3px 8px; background:rgba(244,63,94,0.22); border-color:rgba(244,63,94,0.45); color:#FDA4AF;">
-          🎺 Test Wrong-Math Sound
-        </button>
       </div>
     </div>
 
@@ -606,11 +699,11 @@
     </div>
 
     <!-- Bottom-Left Big Party Base Number Widget (SOLO IL NUMERO) -->
-    <div id="party-counter-widget" style="display: none; padding: 4px 16px; border-radius: 999px;">
+    <div id="party-counter-widget" style="display: none; padding: 4px 14px; border-radius: 999px;">
       <span id="big-party-counter" style="
         display: inline-block;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 40px;
+        font-size: 32px;
         font-weight: 900;
         color: #38BDF8;
         text-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
@@ -624,7 +717,7 @@
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
           <div class="badge-tag" style="margin-bottom: 0;">🐧✨ Puffins &amp; Dragons 2D</div>
           <div class="version-badge" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(56, 189, 248, 0.22); border: 1.5px solid rgba(56, 189, 248, 0.65); color: #38BDF8; font-size: 13px; font-weight: 800; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);">
-            🚀 v2.2.0
+            🚀 v2.2.1
           </div>
         </div>
         <h1 class="hero-title">Smurfs, Puffins &amp; Dragons</h1>
@@ -632,13 +725,13 @@
           Guida i tuoi <strong>Puffin 🐧</strong>, <strong>Baby Puffini 💙</strong> &amp; <strong>Cavalieri 🛡️</strong> lungo la Strada del Re! Scegli i cancelli matematici migliori, potenzia gli spari in stile Truxton e sconfiggi <strong>Zombie Cutie 🧟</strong>, <strong>Scorpio</strong>, <strong>Fish</strong>, i <strong>5 Draghi Cromatici</strong>, il <strong>Drago di Ale 👑</strong> e la leggendaria <strong>TIAMAT a 5 Teste 🐉</strong>!
         </p>
         <div class="sprite-showcase" id="title-sprites"></div>
-        <button id="btn-start" class="cta-btn">⚔️ GIOCA ORA! • PLAY v2.2.0</button>
+        <button id="btn-start" class="cta-btn">⚔️ GIOCA ORA! • PLAY v2.2.1</button>
         <div class="controls-hint">
           <span>📱 <strong>Mobile 2D:</strong> Trascina liberamente ( Sinistra / Destra / Avanti / Indietro )</span>
           <span>💻 <strong>Desktop 2D:</strong> Mouse 2D oppure ◀ ▶ ▲ ▼ / W A S D • Tasti: [Y] Tiamat [T] Drago Ale</span>
         </div>
         <div style="margin-top: 14px; font-size: 11.5px; font-family: 'JetBrains Mono', monospace; color: #94A3B8; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
-          <span>Versione <strong style="color: #38BDF8;">v2.2.0</strong></span>
+          <span>Versione <strong style="color: #38BDF8;">v2.2.1</strong></span>
           <span>•</span>
           <span style="color: #FACC15; font-weight: 700;">👑 Edizione Ale &amp; Sebi</span>
           <span>•</span>
@@ -647,17 +740,20 @@
       </div>
     </div>
 
-    <!-- Pause Overlay Banner (Transparent Hover: 90% Screen Visible for Screenshots) -->
-    <div id="pause-modal" class="overlay-modal hidden" style="background: rgba(9, 13, 22, 0.10); backdrop-filter: none; -webkit-backdrop-filter: none; justify-content: flex-start; padding-top: 75px; pointer-events: none;">
+    <!-- Pause Overlay Banner (Centered so it never overlaps #top-hud or #sub-hud on mobile) -->
+    <div id="pause-modal" class="overlay-modal hidden" style="background: rgba(9, 13, 22, 0.48); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); justify-content: center; padding: 16px;">
       <div style="
-        background: rgba(15, 23, 42, 0.92);
+        background: rgba(15, 23, 42, 0.94);
         border: 2px solid rgba(56, 189, 248, 0.7);
         border-radius: 20px;
-        padding: 12px 24px;
+        padding: 16px 20px;
+        max-width: 92vw;
         box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7), 0 0 20px rgba(56, 189, 248, 0.35);
         display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
-        gap: 18px;
+        gap: 14px;
         pointer-events: auto;
       ">
         <div style="display: flex; align-items: center; gap: 10px;">
@@ -671,11 +767,11 @@
             </div>
           </div>
         </div>
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <button id="btn-resume" class="hud-btn" style="background: #0284C7; color: #FFFFFF; font-weight: 800; padding: 7px 16px; border-radius: 10px; font-size: 12px; cursor: pointer;">
-            ▶️ Riprendi (P)
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button id="btn-resume" class="hud-btn" style="background: #0284C7; color: #FFFFFF; font-weight: 800; min-height: 48px; padding: 10px 18px; border-radius: 12px; font-size: 14px; cursor: pointer;">
+            ▶️ Riprendi
           </button>
-          <button id="btn-pause-restart" class="hud-btn" style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.45); color: #FDA4AF; padding: 7px 12px; border-radius: 10px; font-size: 12px; cursor: pointer;">
+          <button id="btn-pause-restart" class="hud-btn" style="background: rgba(239, 68, 68, 0.22); border: 1px solid rgba(239, 68, 68, 0.5); color: #FDA4AF; min-height: 48px; padding: 10px 14px; border-radius: 12px; font-size: 14px; cursor: pointer;">
             ↺ Riavvia
           </button>
         </div>
@@ -704,7 +800,7 @@
         </div>
         <button id="btn-play-again" class="cta-btn">🔄 GIOCA ANCORA • PLAY AGAIN</button>
         <div style="margin-top: 14px; font-size: 11px; font-family: 'JetBrains Mono', monospace; color: #64748B; text-align: center;">
-          Smurfs, Puffins &amp; Dragons • <span style="color: #38BDF8; font-weight: 700;">v2.2.0</span>
+          Smurfs, Puffins &amp; Dragons • <span style="color: #38BDF8; font-weight: 700;">v2.2.1</span>
         </div>
       </div>
     </div>
@@ -1244,7 +1340,7 @@
     const state = {
       mode: 'TITLE',
       paused: false,
-      difficulty: 'HARD',
+      difficulty: 'NORMAL',
       ageTier: 1, // Tier 1 is now 9-10y (New starting baseline)
       army: 1,
       peakArmy: 1,
@@ -2325,6 +2421,8 @@
       if (pBtn) pBtn.textContent = '⏸️ Pausa';
       const pWidget = document.getElementById('party-counter-widget');
       if (pWidget) pWidget.style.display = 'flex';
+      const wDock = document.getElementById('weapon-dock');
+      if (wDock) wDock.style.display = 'flex';
       syncSquadUnits();
       updateHUD();
       generateGatePair();
@@ -3377,8 +3475,8 @@
         ctx.restore();
       }
 
-      // Draw Tactical Bottom Defense Line Bar (y = H - 72)
-      const defY = H - 72;
+      // Draw Tactical Bottom Defense Line Bar above bottom docks (y = H - 86)
+      const defY = H - 86;
       const isHardMode = state.difficulty === 'HARD';
       ctx.save();
       ctx.strokeStyle = isHardMode ? 'rgba(239, 68, 68, 0.78)' : 'rgba(56, 189, 248, 0.48)';
@@ -3388,14 +3486,13 @@
       ctx.moveTo(roadLeft, defY);
       ctx.lineTo(roadLeft + roadWidth, defY);
       ctx.stroke();
-      ctx.font = '800 10px "JetBrains Mono", monospace';
+      ctx.font = W < 480 ? '800 9.5px "JetBrains Mono", monospace' : '800 10px "JetBrains Mono", monospace';
       ctx.fillStyle = isHardMode ? 'rgba(253, 164, 175, 0.90)' : 'rgba(147, 197, 253, 0.78)';
       ctx.textAlign = 'center';
-      ctx.fillText(
-        isHardMode ? '🚨 LINEA DI DIFESA • BOSS O 0 SOLDATI = GAME OVER! 🚨' : '🛡️ LINEA DI DIFESA (SCUDO ATTIVO) 🛡️',
-        W * 0.5,
-        defY + 14
-      );
+      const defLabel = W < 480
+        ? (isHardMode ? '🚨 DIFESA • BOSS/0 = GAME OVER 🚨' : '🛡️ LINEA DI DIFESA (SCUDO) 🛡️')
+        : (isHardMode ? '🚨 LINEA DI DIFESA • BOSS O 0 SOLDATI = GAME OVER! 🚨' : '🛡️ LINEA DI DIFESA (SCUDO ATTIVO) 🛡️');
+      ctx.fillText(defLabel, W * 0.5, defY + 14);
       ctx.restore();
     }
 
@@ -4299,7 +4396,30 @@
       if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') state.keys.down = false;
     });
 
-    document.getElementById('btn-start').addEventListener('click', () => {
+    function bindTap(el, handler) {
+      if (!el) return;
+      let lastTouchMs = 0;
+      el.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        if (e.pointerType !== 'mouse') {
+          e.preventDefault();
+          lastTouchMs = performance.now();
+          handler(e);
+        }
+      });
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (performance.now() - lastTouchMs < 450) return;
+        handler(e);
+      });
+    }
+
+    if (new URLSearchParams(window.location.search).get('debug') === '1') {
+      const dbg = document.getElementById('debug-test-actions');
+      if (dbg) dbg.style.display = 'flex';
+    }
+
+    bindTap(document.getElementById('btn-start'), () => {
       sfx.init();
       sfx.startBardBGM();
       const bBtn = document.getElementById('btn-bgm');
@@ -4307,51 +4427,40 @@
       resetGame();
     });
 
-    document.getElementById('btn-play-again').addEventListener('click', () => {
+    bindTap(document.getElementById('btn-play-again'), () => {
       sfx.init();
       resetGame();
     });
 
-    document.getElementById('btn-restart').addEventListener('click', () => {
+    bindTap(document.getElementById('btn-restart'), () => {
       sfx.init();
       resetGame();
     });
 
-    document.getElementById('btn-mute').addEventListener('click', (e) => {
+    bindTap(document.getElementById('btn-mute'), (e) => {
       sfx.muted = !sfx.muted;
       e.currentTarget.textContent = sfx.muted ? '🔇 Muted' : '🔊 SFX';
     });
 
-    const pauseBtn = document.getElementById('btn-pause');
-    if (pauseBtn) {
-      pauseBtn.addEventListener('click', () => {
-        togglePause();
-      });
-    }
+    bindTap(document.getElementById('btn-pause'), () => {
+      togglePause();
+    });
 
-    const resumeBtn = document.getElementById('btn-resume');
-    if (resumeBtn) {
-      resumeBtn.addEventListener('click', () => {
-        togglePause();
-      });
-    }
+    bindTap(document.getElementById('btn-resume'), () => {
+      togglePause();
+    });
 
-    const pauseRestartBtn = document.getElementById('btn-pause-restart');
-    if (pauseRestartBtn) {
-      pauseRestartBtn.addEventListener('click', () => {
-        resetGame();
-      });
-    }
+    bindTap(document.getElementById('btn-pause-restart'), () => {
+      resetGame();
+    });
 
     const bgmBtn = document.getElementById('btn-bgm');
-    if (bgmBtn) {
-      bgmBtn.addEventListener('click', () => {
-        const isPlaying = sfx.toggleBGM();
-        bgmBtn.textContent = isPlaying ? '🎸 Rock: ON' : '🔇 Rock: OFF';
-      });
-    }
+    bindTap(bgmBtn, () => {
+      const isPlaying = sfx.toggleBGM();
+      bgmBtn.textContent = isPlaying ? '🎸 Rock: ON' : '🔇 Rock: OFF';
+    });
 
-    document.getElementById('btn-test-oops').addEventListener('click', () => {
+    bindTap(document.getElementById('btn-test-oops'), () => {
       sfx.muted = false;
       document.getElementById('btn-mute').textContent = '🔊 SFX';
       sfx.playWrongMathComedy("Mamma mia! Times two was way bigger than plus five!");
@@ -4359,16 +4468,16 @@
     });
 
     document.querySelectorAll('.tier-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      bindTap(btn, () => {
         document.querySelectorAll('.tier-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.ageTier = parseInt(btn.dataset.tier, 10);
       });
     });
 
-        // Truxton Weapon Button click listeners
+    // Truxton Weapon Button touch & click listeners
     document.querySelectorAll('.weapon-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      bindTap(btn, () => {
         document.querySelectorAll('.weapon-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.weaponType = btn.dataset.wep;
@@ -4448,7 +4557,7 @@
     });
 
     document.querySelectorAll('.diff-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      bindTap(btn, () => {
         document.querySelectorAll('.diff-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.difficulty = btn.dataset.diff;
