@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-27T09:39:10Z",
-  "duration_sec": 5.37,
+  "checked_at": "2026-12-28T10:37:18Z",
+  "duration_sec": 5.85,
   "total": 39,
   "summary": {
     "healthy": 34,
@@ -21,7 +21,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 150,
+        "latency_ms": 179,
         "note": "OK"
       },
       "regions": [],
@@ -41,7 +41,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 128,
+        "latency_ms": 188,
         "note": "OK"
       },
       "regions": [],
@@ -54,8 +54,8 @@
         "display_title": "pages build and deployment",
         "branch": "main",
         "event": "dynamic",
-        "updated_at": "2026-12-27T03:55:43Z",
-        "run_url": "https://github.com/palladius/puffin-arena-play/actions/runs/52053387427",
+        "updated_at": "2026-12-27T21:00:16Z",
+        "run_url": "https://github.com/palladius/puffin-arena-play/actions/runs/52170620614",
         "failing_workflows": []
       }
     },
@@ -70,7 +70,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 180,
+        "latency_ms": 178,
         "note": "OK"
       },
       "regions": [],
@@ -99,7 +99,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 159,
+        "latency_ms": 142,
         "note": "OK"
       },
       "regions": [],
@@ -128,7 +128,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 160,
+        "latency_ms": 161,
         "note": "OK"
       },
       "regions": [],
@@ -157,7 +157,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 146,
+        "latency_ms": 154,
         "note": "OK"
       },
       "regions": [],
@@ -186,7 +186,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 141,
+        "latency_ms": 144,
         "note": "OK"
       },
       "regions": [],
@@ -215,7 +215,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 152,
+        "latency_ms": 162,
         "note": "OK"
       },
       "regions": [],
@@ -244,7 +244,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 138,
+        "latency_ms": 149,
         "note": "OK"
       },
       "regions": [
@@ -265,7 +265,7 @@
           "url": "https://puffin-login-932724269481.europe-west1.run.app/snake.html",
           "status": "up",
           "http_code": 200,
-          "latency_ms": 2765,
+          "latency_ms": 2226,
           "note": "OK"
         }
       ],
@@ -294,7 +294,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 124,
+        "latency_ms": 141,
         "note": "OK"
       },
       "regions": [],
@@ -323,7 +323,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 132,
+        "latency_ms": 138,
         "note": "OK"
       },
       "regions": [],
@@ -359,7 +359,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 2132,
+        "latency_ms": 2475,
         "note": "OK"
       },
       "regions": [
@@ -370,7 +370,7 @@
           "url": "https://pupurabbu-3d-272932496670.europe-west6.run.app",
           "status": "up",
           "http_code": 200,
-          "latency_ms": 352,
+          "latency_ms": 359,
           "note": "OK"
         },
         {
@@ -380,7 +380,7 @@
           "url": "https://pupurabbu-3d-dev-272932496670.europe-west6.run.app",
           "status": "up",
           "http_code": 200,
-          "latency_ms": 1988,
+          "latency_ms": 2034,
           "note": "OK"
         },
         {
@@ -390,7 +390,7 @@
           "url": "https://pupurabbu-3d-272932496670.europe-west1.run.app",
           "status": "down",
           "http_code": 404,
-          "latency_ms": 207,
+          "latency_ms": 197,
           "note": "HTTP 404: Not Found"
         },
         {
@@ -420,7 +420,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 132,
+        "latency_ms": 129,
         "note": "OK"
       },
       "regions": [],
@@ -449,7 +449,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 161,
+        "latency_ms": 138,
         "note": "OK"
       },
       "regions": [],
@@ -478,7 +478,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 136,
+        "latency_ms": 142,
         "note": "OK"
       },
       "regions": [],
@@ -507,7 +507,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 128,
+        "latency_ms": 132,
         "note": "OK"
       },
       "regions": [],
@@ -557,7 +557,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 397,
+        "latency_ms": 392,
         "note": "OK"
       },
       "regions": [],
@@ -577,7 +577,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 295,
+        "latency_ms": 63,
         "note": "OK"
       },
       "regions": [],
@@ -597,7 +597,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 131,
+        "latency_ms": 133,
         "note": "OK"
       },
       "regions": [],
@@ -610,8 +610,8 @@
         "display_title": "pages build and deployment",
         "branch": "main",
         "event": "dynamic",
-        "updated_at": "2026-11-18T06:22:39Z",
-        "run_url": "https://github.com/palladius/parola-del-giorno/actions/runs/44250736801",
+        "updated_at": "2026-12-27T18:05:58Z",
+        "run_url": "https://github.com/palladius/parola-del-giorno/actions/runs/52149541945",
         "failing_workflows": []
       }
     },
@@ -626,7 +626,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 142,
+        "latency_ms": 133,
         "note": "OK"
       },
       "regions": [],
@@ -655,7 +655,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 1598,
+        "latency_ms": 1747,
         "note": "OK"
       },
       "regions": [],
@@ -845,7 +845,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 241,
+        "latency_ms": 263,
         "note": "OK"
       },
       "regions": [],
@@ -887,7 +887,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 190,
+        "latency_ms": 204,
         "note": "OK"
       },
       "regions": [],
@@ -900,8 +900,8 @@
         "display_title": "🔄 Daily Cron: Slurp Federated Vetrina Metadata",
         "branch": "main",
         "event": "schedule",
-        "updated_at": "2026-12-27T09:38:55Z",
-        "run_url": "https://github.com/palladius/vetrina/actions/runs/52089305046",
+        "updated_at": "2026-12-28T10:37:02Z",
+        "run_url": "https://github.com/palladius/vetrina/actions/runs/52277268706",
         "failing_workflows": []
       }
     },
@@ -916,7 +916,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 239,
+        "latency_ms": 236,
         "note": "OK"
       },
       "regions": [],
@@ -945,7 +945,7 @@
       "web": {
         "status": "down",
         "http_code": 404,
-        "latency_ms": 208,
+        "latency_ms": 192,
         "note": "HTTP 404: Not Found"
       },
       "regions": [],
@@ -974,7 +974,7 @@
       "web": {
         "status": "protected",
         "http_code": 200,
-        "latency_ms": 613,
+        "latency_ms": 758,
         "note": "Cloudflare Zero Trust Access"
       },
       "regions": [],
@@ -995,7 +995,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 202,
+        "latency_ms": 212,
         "note": "OK"
       },
       "regions": [],
@@ -1016,7 +1016,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 387,
+        "latency_ms": 466,
         "note": "OK"
       },
       "regions": [],
@@ -1066,7 +1066,7 @@
       "web": {
         "status": "up",
         "http_code": 200,
-        "latency_ms": 140,
+        "latency_ms": 138,
         "note": "OK"
       },
       "regions": [],
